@@ -33,3 +33,7 @@ pytest
 ```
 
 The tests do not need a webcam and do not change your volume.
+
+## License
+
+[MIT](LICENSE)
