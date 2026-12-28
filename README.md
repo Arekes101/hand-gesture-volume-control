@@ -23,4 +23,13 @@ python main.py
 
 Press `q` or `Esc` in the video window to quit.
 
-If the range feels wrong for your hand, adjust `PINCH_RANGE` in `main.py`.
+If the range feels wrong for your hand, adjust `PINCH_RANGE` in `gesture.py`.
+
+## Test
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+The tests do not need a webcam and do not change your volume.
