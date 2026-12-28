@@ -1,30 +1,26 @@
 # Hand Gesture Volume Control
 
-A Python project that controls your system volume using hand gestures captured via webcam.  
-It uses OpenCV for video processing, MediaPipe for hand tracking, and Pycaw for Windows audio control.
+Change the Windows volume by pinching your thumb and index finger in front of a webcam. Fingers together is quiet, fingers apart is loud.
 
----
+## How it works
 
-## **Features**
+MediaPipe finds 21 points on your hand in each frame. The app measures the gap between the thumb and index fingertips and divides it by the size of your palm, so moving closer to the camera does not change the volume. Pycaw then sets the system volume.
 
-- Adjust system volume by moving your thumb and index finger.
-- Visual feedback with dynamic volume bar.
-- FPS counter for performance monitoring.
-- Works on Windows (requires Pycaw for audio control).
+**Built with:** Python, OpenCV, MediaPipe, Pycaw
 
----
+## Run it
 
-## **Requirements**
-
-- Python 3.8 or higher
-- Packages:
-  - `opencv-python`
-  - `numpy`
-  - `mediapipe`
-  - `pycaw`
-  - `comtypes`
-
-You can install all dependencies using:
+You need Windows, a webcam and Python 3.12 or earlier.
 
 ```bash
+git clone https://github.com/Arekes101/hand-gesture-volume-control.git
+cd hand-gesture-volume-control
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
+python main.py
+```
+
+Press `q` or `Esc` in the video window to quit.
+
+If the range feels wrong for your hand, adjust `PINCH_RANGE` in `main.py`.

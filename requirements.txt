@@ -1,0 +1,4 @@
+mediapipe<0.10.30
+numpy
+opencv-python
+pycaw>=20251023
